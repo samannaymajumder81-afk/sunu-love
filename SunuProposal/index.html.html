@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunu ❤️ Proposal</title>
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  color:white;
+  overflow:auto; /* allow scrolling */
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background:black;
+  text-align:center;
+}
+.bg{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:url("background.jpg") center/cover no-repeat;
+  z-index:-2;
+}
+body::before{
+  content:"";
+  position:fixed;
+  width:100%; height:100%;
+  background:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.2), rgba(0,0,0,.6));
+  pointer-events:none;
+  z-index:-1;
+}
+/* rain overlay */
+.rain-layer{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-image:url("rain.png");
+  background-repeat:repeat;
+  opacity:0.2;
+  z-index:0;
+  pointer-events:none;
+}
+@keyframes rain1{from{background-position:0 0;}to{background-position:-200px 400px;}}
+.rain-layer{animation:rain1 2s linear infinite;}
+
+.container{
+  background: rgba(20,30,25,0.75);
+  padding:25px;
+  border-radius:22px;
+  width:90%;
+  max-width:420px;
+  backdrop-filter: blur(12px);
+  box-shadow:0 0 30px rgba(0,0,0,0.6);
+  margin:40px auto;
+  position:relative;
+}
+h1{color:#ffd700;font-size:24px;margin-bottom:20px;}
+button{
+  padding:14px 25px;
+  font-size:18px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+button:active{transform:scale(0.95);}
+#yes{background:#ff4d6d;color:white;}
+#no{background:white;color:black;position:relative;}
+.proposal-text p{opacity:0;transform:translateY(20px);transition:opacity 1s, transform 1s;margin-bottom:15px;}
+.proposal-text p.show{opacity:1;transform:translateY(0);}
+#result img{width:90%;border-radius:15px;margin-top:15px;}
+#result{display:none;}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="rain-layer"></div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Start page -->
+<div class="container" id="startPage">
+<h1>🎮 Cholo ekta khela kheli</h1>
+<button id="playBtn">PLAY 🎵</button>
+</div>
+
+<!-- Funny pages -->
+<div class="container" id="funny1" style="display:none;">
+<h1>Tui amar bachhar maa hobi?</h1>
+<button id="yes1">YES ❤️</button>
+<button id="no1">NO 😏</button>
+</div>
+
+<div class="container" id="funny2" style="display:none;">
+<h1>Ami tke amar bachhar maa banate chai!</h1>
+<button id="yes2">YES ❤️</button>
+<button id="no2">NO 😏</button>
+</div>
+
+<div class="container" id="funny3" style="display:none;">
+<h1>Dekh vebe ne kintu…</h1>
+<button id="yes3">YES ❤️</button>
+<button id="no3">NO 😭</button>
+</div>
+
+<div class="container" id="funny4" style="display:none;">
+<h1>Sorry… akhon tumi ato dur ase, tomar kache amar bachhar maa na hoa chara upay nei!</h1>
+<button id="next4">Chol, dekhi ❤️</button>
+</div>
+
+<!-- Proposal page -->
+<div class="container" id="proposal" style="display:none;">
+<h1>🌙 Sunu...</h1>
+<div class="proposal-text">
+<p>যেদিন তোকে দেখেছি, সেদিন থেকেই আমার মনটা কেমন উড়ু উড়ু করা শুরু করে দিয়েছিল… ❤️</p>
+<p>সেদিন থেকেই টার্গেট রেখেছিলাম — <b>একে তো লাগবেই… যাই হোক না কেন।</b></p>
+<p>জানি তোর অতীত সবসময় সহজ ছিল না… কিন্তু আজ একটা কথা প্রতিশ্রুতি দিয়ে বলছি — <b>তোর জীবনে কখনো দুঃখ আসতে দেবো না।</b></p>
+<p>আমি তোর শান্তি হতে চাই, তোর হাসির কারণ হতে চাই, আর তোর সবচেয়ে নিরাপদ জায়গাটা হতে চাই।</p>
+<p>ভগবানের কাছে আমি সত্যিই কৃতজ্ঞ… কারণ এই পৃথিবীতে তোকে আমার জীবনে পাঠিয়েছে।</p>
+<p>🌌 তাহলে বল… তুই কি আমার Universe হবি?</p>
+</div>
+<button id="yes" onclick="accept()">YES ❤️</button>
+<button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 😏</button>
+</div>
+
+<!-- Result page -->
+<div class="container" id="result">
+<h1>💫 আমার Sunu 💫</h1>
+<img src="sunu2.jpg" alt="Sunu Image">
+<p>আজ থেকে নয়… অনেক আগেই তুই আমার হয়ে গেছিস।</p>
+<p>তোর ভাঙা বিশ্বাসগুলোকে আমি আবার যত্ন করে জোড়া লাগাতে চাই।</p>
+<p>তুই একা না আর… এবার থেকে সব লড়াই আমরা একসাথে করবো।</p>
+<p>তুই আমার শান্তি, আমার ঘর, আমার প্রার্থনার উত্তর।</p>
+<p>❤️ I am grateful to God… because I have YOU.</p>
+</div>
+
+<script>
+function show(el){el.style.display="block";}
+function hide(el){el.style.display="none";}
+
+const playBtn=document.getElementById("playBtn");
+const audio=document.getElementById("music");
+
+playBtn.onclick=()=>{
+  audio.volume=0.6; 
+  audio.loop=true; 
+  audio.play().catch(()=>alert("Click PLAY again!"));
+  hide(document.getElementById("startPage"));
+  show(document.getElementById("funny1"));
+};
+
+document.getElementById("yes1").onclick=()=>{ hide(document.getElementById("funny1")); show(document.getElementById("proposal")); startProposalText(); }
+document.getElementById("no1").onclick=()=>{ hide(document.getElementById("funny1")); show(document.getElementById("funny2")); }
+
+document.getElementById("yes2").onclick=()=>{ hide(document.getElementById("funny2")); show(document.getElementById("proposal")); startProposalText(); }
+document.getElementById("no2").onclick=()=>{ hide(document.getElementById("funny2")); show(document.getElementById("funny3")); }
+
+document.getElementById("yes3").onclick=()=>{ hide(document.getElementById("funny3")); show(document.getElementById("proposal")); startProposalText(); }
+document.getElementById("no3").onclick=()=>{ hide(document.getElementById("funny3")); show(document.getElementById("funny4")); }
+
+document.getElementById("next4").onclick=()=>{ hide(document.getElementById("funny4")); show(document.getElementById("proposal")); startProposalText(); }
+
+let paragraphs=document.querySelectorAll(".proposal-text p");
+function startProposalText(){
+  let index=0; 
+  function showNext(){
+    if(index<paragraphs.length){
+      paragraphs[index].classList.add("show"); 
+      index++; 
+      setTimeout(showNext,2000);
+    }
+  } 
+  showNext();
+}
+
+function moveNo(){
+  let btn=document.getElementById("no"); 
+  btn.style.left=(Math.random()*(window.innerWidth-btn.offsetWidth))+"px"; 
+  btn.style.top=(Math.random()*(window.innerHeight-btn.offsetHeight))+"px";
+}
+
+function accept(){
+  if(navigator.vibrate) navigator.vibrate(200); 
+  hide(document.getElementById("proposal")); 
+  show(document.getElementById("result"));
+}
+</script>
+</body>
+</html>
